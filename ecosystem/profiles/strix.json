@@ -1,0 +1,133 @@
+{
+  "profile_id": "strix",
+  "name": "Strix",
+  "status": "full",
+  "identity": {
+    "name": "Strix",
+    "upstream_repo": "usestrix/strix",
+    "license": "Apache-2.0",
+    "provenance": {
+      "source": "Module 1 free-data inventory, MODULE1-FREE-DATA-2026-12-13.md (first-hand repo/pricing reads, 2026-12-13)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "versions": {
+    "tracked": "UNSPECIFIED",
+    "note": "No version numbers verified from a local source.",
+    "provenance": {
+      "source": "Module 1 free-data inventory, MODULE1-FREE-DATA-2026-12-13.md (first-hand repo/pricing reads, 2026-12-13)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "architecture": {
+    "planner": "UNSPECIFIED",
+    "tools": "UNSPECIFIED",
+    "comms": "Primarily a local tool; exposed surface is its local web viewer application (strix/interface/viewer/server.py), which also forwards whitelisted events to PostHog telemetry unless opted out (MODULE1-BOUNCE F3)",
+    "provenance": {
+      "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "exposed_surface": {
+    "default_ports": [
+      8080
+    ],
+    "port_notes": "Viewer defaults to 127.0.0.1 on an EPHEMERAL port; 8080 applies only when explicitly set (strix view --host 0.0.0.0 --port 8080, tokened link). Third-party indicator sets also list 48080 (ThreatDefence) — retained in fingerprints, not in the verified port set.",
+    "headers": [
+      "Server: StrixViewer/1.0 (verified from strix/interface/viewer/server.py, MODULE1-BOUNCE F3)"
+    ],
+    "consoles": [
+      "Strix Results viewer (page title, GitGuardian 2026-11-09); favicon mmh3 -566184040",
+      "Viewer API surface: /api/auth/otp/start, /api/auth/otp/verify, /api/auth/forget, /api/report/send, /api/feedback, /api/agents/steer, /api/approvals/decide, /api/runs, /api/capabilities (MODULE1-BOUNCE L7) — an exposed viewer is an authenticated mini-application with steering/approval endpoints, not a static report page"
+    ],
+    "provenance": {
+      "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "capabilities": [
+    {
+      "name": "AI penetration-testing agent with a steerable run viewer (agent steering and approval endpoints)",
+      "attack_techniques": [],
+      "mapping_note": "UNMAPPED — steering/approval endpoints are an exposure class for defenders; no ATT&CK technique mapping is defensible from the local sources.",
+      "provenance": {
+        "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+        "as_of": "2026-12-13"
+      }
+    }
+  ],
+  "fingerprints": [
+    {
+      "type": "shodan_query",
+      "value": "http.title:\"Strix Results\"",
+      "source": "GitGuardian (2026-11-09)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "shodan_query",
+      "value": "http.favicon.hash:-566184040",
+      "source": "GitGuardian (2026-11-09)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "48080",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-566184040",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8080",
+      "source": "Strix repo README (per inventory)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_header",
+      "value": "Server: StrixViewer/1.0",
+      "source": "MODULE1-BOUNCE-2026-12-13 F3 (strix/interface/viewer/server.py)",
+      "retrieved": "2026-12-13"
+    }
+  ],
+  "aegis_coverage": {
+    "status": "MAPPED-DESIGN-ONLY",
+    "checks": [
+      {
+        "component": "C3",
+        "check": "auth_boundary",
+        "relation": "The viewer's Server: StrixViewer/1.0 header and OTP-gated API define an identifiable auth-boundary shape."
+      },
+      {
+        "component": "C3",
+        "check": "exposed_ports",
+        "relation": "A non-loopback viewer bind is exactly the exposure this check exists to catch."
+      }
+    ],
+    "signatures": [],
+    "notes": "Design mapping only; nothing executed or tested. Console counts for Strix are structurally lower than server frameworks because the viewer is local-first (Module 1 free-data inventory).",
+    "provenance": {
+      "source": "AEGIS Phase 1 BUILD-PACK.md (2026-12-15)",
+      "as_of": "2026-12-15"
+    }
+  },
+  "ecosystem": {
+    "fork_census": {
+      "value": 9817,
+      "date": "2026-12-15",
+      "note": "Scout census; upstream-reported forks_count same run: 9400. REVENANT FORK-CENSUS (2026-12-14) counted 9,789."
+    },
+    "upstream_stars": {
+      "value": 80540,
+      "date": "2026-12-15"
+    },
+    "provenance": {
+      "source": "GitHub Scout run 2026-12-15 (~/workspace/research-innovation-engine/github-scout/runs/run-2026-12-15.md)",
+      "as_of": "2026-12-15"
+    }
+  }
+}

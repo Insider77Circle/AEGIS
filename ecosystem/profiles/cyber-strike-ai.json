@@ -1,0 +1,133 @@
+{
+  "profile_id": "cyber-strike-ai",
+  "name": "Cyber Strike AI",
+  "status": "watchlist",
+  "identity": {
+    "name": "Cyber Strike AI (CyberStrikeAI)",
+    "upstream_repo": "UNSPECIFIED",
+    "license": "UNSPECIFIED",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  },
+  "versions": {
+    "tracked": "UNSPECIFIED",
+    "note": "Watchlist stub: no version data verified from a local source.",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  },
+  "architecture": {
+    "planner": "UNSPECIFIED",
+    "tools": "UNSPECIFIED",
+    "comms": "UNSPECIFIED",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  },
+  "exposed_surface": {
+    "default_ports": "UNSPECIFIED",
+    "port_notes": "A shared ThreatDefence row associates port 8080 with a multi-framework group including cyberstrikeai; attribution to this framework alone is not established, so the verified port field stays UNSPECIFIED.",
+    "headers": [
+      "X-Session-Token (ThreatDefence indicators.csv)",
+      "X-Implant-Token (shared multi-framework row, ThreatDefence indicators.csv)"
+    ],
+    "consoles": [
+      "Page title: CyberStrike (GitGuardian, 2026-11-09)",
+      "Favicon mmh3 hashes: -1349384020, -1149488178, -1389405690 (ThreatDefence)",
+      "CSS fingerprints: class brand-wordmark__core, class cyberstrike-theme, file c2.css (Spectrum, 2026-11-18)"
+    ],
+    "provenance": {
+      "source": "Module 1 fingerprint corpus, fingerprints-reconciled.json (198 records reconciled 2026-12-13; per-record sources retained)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "capabilities": [
+    {
+      "name": "UNSPECIFIED",
+      "attack_techniques": [],
+      "mapping_note": "UNMAPPED — watchlist stub; no capability claims until a primary source is read.",
+      "provenance": {
+        "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+        "as_of": "2026-12-13"
+      }
+    }
+  ],
+  "fingerprints": [
+    {
+      "type": "shodan_query",
+      "value": "http.title:\"CyberStrike\"",
+      "source": "GitGuardian (2026-11-09)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "shodan_query",
+      "value": "http.title:\"CyberStrike\" http.html:\"favicon-v3.svg\"",
+      "source": "GitGuardian (2026-11-09)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_header",
+      "value": "X-Session-Token",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-1349384020",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-1149488178",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-1389405690",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "css_class",
+      "value": "brand-wordmark__core",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "css_file",
+      "value": "c2.css",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "css_class",
+      "value": "cyberstrike-theme",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    }
+  ],
+  "aegis_coverage": {
+    "status": "NONE",
+    "checks": [],
+    "signatures": [],
+    "notes": "Watchlist only. No AEGIS coverage is claimed until a full profile is built from primary sources.",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  },
+  "ecosystem": {
+    "fork_census": "UNSPECIFIED",
+    "upstream_stars": "UNSPECIFIED",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "profile_id": "cairn",
+  "name": "Cairn",
+  "status": "watchlist",
+  "identity": {
+    "name": "Cairn",
+    "upstream_repo": "UNSPECIFIED",
+    "license": "UNSPECIFIED",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  },
+  "versions": {
+    "tracked": "UNSPECIFIED",
+    "note": "Watchlist stub: no version data verified from a local source.",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  },
+  "architecture": {
+    "planner": "UNSPECIFIED",
+    "tools": "UNSPECIFIED",
+    "comms": "UNSPECIFIED",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  },
+  "exposed_surface": {
+    "default_ports": [
+      8000
+    ],
+    "port_notes": "Port 8000 appears in two independent fingerprint records (RST Cloud 2026-11-02; a shared ThreatDefence multi-framework row). Recorded as fingerprint-grade evidence only — not verified from Cairn's own repo, which has not been read locally.",
+    "headers": "UNSPECIFIED",
+    "consoles": [
+      "Page title: Cairn · 事实图谱协同探索 (AiStrike AIS-TA-2026-1105)",
+      "Shodan product filter: product:\"Cairn\" (Spectrum, 2026-11-18)",
+      "CSS class fingerprints: reasonBeaconPulse, intentChipGlow (Spectrum, 2026-11-18)"
+    ],
+    "provenance": {
+      "source": "Module 1 fingerprint corpus, fingerprints-reconciled.json (198 records reconciled 2026-12-13; per-record sources retained)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "capabilities": [
+    {
+      "name": "UNSPECIFIED",
+      "attack_techniques": [],
+      "mapping_note": "UNMAPPED — watchlist stub; no capability claims until a primary source is read.",
+      "provenance": {
+        "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+        "as_of": "2026-12-13"
+      }
+    }
+  ],
+  "fingerprints": [
+    {
+      "type": "css_class",
+      "value": "reasonBeaconPulse",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "css_class",
+      "value": "intentChipGlow",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "shodan_query",
+      "value": "product:\"Cairn\"",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8000",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_title",
+      "value": "Cairn · 事实图谱协同探索",
+      "source": "AiStrike AIS-TA-2026-1105",
+      "retrieved": "2026-12-13"
+    }
+  ],
+  "aegis_coverage": {
+    "status": "NONE",
+    "checks": [],
+    "signatures": [],
+    "notes": "Watchlist only. No AEGIS coverage is claimed until a full profile is built from primary sources.",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  },
+  "ecosystem": {
+    "fork_census": "UNSPECIFIED",
+    "upstream_stars": "UNSPECIFIED",
+    "provenance": {
+      "source": "Named among autonomous offensive frameworks by CISA (2026-12-01) and FBI IC3 PSA I-120526-PSA (2026-12-05), per Darell's programme records; fingerprint records from Module 1 corpus",
+      "as_of": "2026-12-13"
+    }
+  }
+}

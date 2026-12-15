@@ -1,0 +1,200 @@
+{
+  "profile_id": "pentagi",
+  "name": "PentAGI",
+  "status": "full",
+  "identity": {
+    "name": "PentAGI",
+    "upstream_repo": "vxcontrol/pentagi",
+    "license": "MIT",
+    "provenance": {
+      "source": "Module 1 free-data inventory, MODULE1-FREE-DATA-2026-12-13.md (first-hand repo/pricing reads, 2026-12-13)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "versions": {
+    "tracked": "UNSPECIFIED",
+    "note": "No version or release numbers verified from a local source. Repo serves both main (README) and master (docker-compose) branches per MODULE1-BOUNCE branch-skew note.",
+    "provenance": {
+      "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "architecture": {
+    "planner": "UNSPECIFIED",
+    "tools": "UNSPECIFIED",
+    "comms": "Docker Compose stack: main service, pgvector database (5432), Prometheus postgres-exporter (9187), scraper service (9443); UPDATE_SERVER_HOST / PPROF_ADDR configuration surface present in compose but undocumented in README (MODULE1-BOUNCE F1, L4)",
+    "provenance": {
+      "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "exposed_surface": {
+    "default_ports": [
+      8443,
+      5432,
+      9187,
+      9443
+    ],
+    "port_notes": "Full listener set verified first-hand from master docker-compose.yml (MODULE1-BOUNCE F1). 8443 is the console (defaults to loopback bind; README instructs re-binding to 0.0.0.0 for network access). 9443 scraper, 9187 exporter and 5432 pgvector default to loopback and are re-bindable via *_LISTEN_IP. SUPERSEDED third-party figures 8666/8765 could not be reproduced from the current repo and are excluded (Module 1 correction of record, 2026-12-13). A third-party indicator set also lists a 28000-29999 range (ThreatDefence) — retained in fingerprints, not in the verified port set.",
+    "headers": "UNSPECIFIED",
+    "consoles": [
+      "Page title: PentAGI (GitGuardian, 2026-11-09)",
+      "Favicon mmh3: -1596753120 (GitGuardian / RST Cloud)",
+      "TLS cert issuer CN: PentAGI CA; cert subject O=PentAGI self-hosted (GitGuardian / Spectrum)"
+    ],
+    "provenance": {
+      "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "capabilities": [
+    {
+      "name": "Autonomous penetration-testing agent (framework class, per upstream repo identity)",
+      "attack_techniques": [],
+      "mapping_note": "UNMAPPED — no capability-level claim beyond framework class was verified from a local source at technique granularity.",
+      "provenance": {
+        "source": "Module 1 free-data inventory, MODULE1-FREE-DATA-2026-12-13.md (first-hand repo/pricing reads, 2026-12-13)",
+        "as_of": "2026-12-13"
+      }
+    }
+  ],
+  "fingerprints": [
+    {
+      "type": "shodan_query",
+      "value": "http.title:\"PentAGI\"",
+      "source": "GitGuardian (2026-11-09)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "shodan_query",
+      "value": "http.favicon.hash:-1596753120",
+      "source": "GitGuardian (2026-11-09)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "shodan_query",
+      "value": "ssl.cert.issuer.cn:\"PentAGI CA\"",
+      "source": "GitGuardian (2026-11-09)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-1596753120",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8443",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "28000-29999",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "cert_subject",
+      "value": "O=PentAGI self-hosted",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "cert_issuer_cn",
+      "value": "PentAGI CA",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3_shodan",
+      "value": "-1596753120",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_sha256_netlas",
+      "value": "2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8443",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8666",
+      "source": "GitGuardian/Odin (per inventory)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8765",
+      "source": "GitGuardian (2026-11-09)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "9443",
+      "source": "MODULE1-BOUNCE-2026-12-13 F1 (PentAGI docker-compose, master)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "9187",
+      "source": "MODULE1-BOUNCE-2026-12-13 F1 (PentAGI docker-compose, master)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "5432",
+      "source": "MODULE1-BOUNCE-2026-12-13 F1 (PentAGI docker-compose, master)",
+      "retrieved": "2026-12-13"
+    }
+  ],
+  "aegis_coverage": {
+    "status": "MAPPED-DESIGN-ONLY",
+    "checks": [
+      {
+        "component": "C3",
+        "check": "exposed_ports",
+        "relation": "Auxiliary listeners (9443/9187/5432) are secondary instance signals an exposed-ports baseline catches when a defended asset is repurposed."
+      },
+      {
+        "component": "C3",
+        "check": "tls_config",
+        "relation": "Self-hosted PentAGI CA / cert subject is a TLS-observable fingerprint."
+      },
+      {
+        "component": "C4",
+        "check": "drift differ (set-delta for ports)",
+        "relation": "New listener appearance is a set-delta drift event."
+      }
+    ],
+    "signatures": [],
+    "notes": "Design mapping only; nothing executed or tested.",
+    "provenance": {
+      "source": "AEGIS Phase 1 BUILD-PACK.md (2026-12-15)",
+      "as_of": "2026-12-15"
+    }
+  },
+  "ecosystem": {
+    "fork_census": {
+      "value": 6286,
+      "date": "2026-12-15",
+      "note": "Scout census; upstream-reported forks_count same run: 5972. REVENANT FORK-CENSUS (2026-12-14) counted 6,265."
+    },
+    "upstream_stars": {
+      "value": 36255,
+      "date": "2026-12-15"
+    },
+    "provenance": {
+      "source": "GitHub Scout run 2026-12-15 (~/workspace/research-innovation-engine/github-scout/runs/run-2026-12-15.md)",
+      "as_of": "2026-12-15"
+    }
+  }
+}

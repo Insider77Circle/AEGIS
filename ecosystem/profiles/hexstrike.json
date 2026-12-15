@@ -1,0 +1,116 @@
+{
+  "profile_id": "hexstrike",
+  "name": "HexStrike AI",
+  "status": "full",
+  "identity": {
+    "name": "HexStrike AI",
+    "upstream_repo": "0x4m4/hexstrike-ai",
+    "license": "MIT",
+    "provenance": {
+      "source": "Module 1 free-data inventory, MODULE1-FREE-DATA-2026-12-13.md (first-hand repo/pricing reads, 2026-12-13)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "versions": {
+    "tracked": "UNSPECIFIED",
+    "note": "No version numbers verified from a local source.",
+    "provenance": {
+      "source": "Module 1 free-data inventory, MODULE1-FREE-DATA-2026-12-13.md (first-hand repo/pricing reads, 2026-12-13)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "architecture": {
+    "planner": "UNSPECIFIED",
+    "tools": "UNSPECIFIED",
+    "comms": "HTTP API server (Flask-style entrypoint): code declares API_HOST default 127.0.0.1 via HEXSTRIKE_HOST, but the entrypoint binds 0.0.0.0 — the localhost default is never used for binding (MODULE1-BOUNCE behaviour-mismatch finding)",
+    "provenance": {
+      "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "exposed_surface": {
+    "default_ports": [
+      8888
+    ],
+    "port_notes": "Server default port 8888 per the repo README (--port 8888, /health endpoint), verified in Module 1 free-data inventory §5. A shared third-party indicator row also associates 8888 with a multi-framework group (ThreatDefence).",
+    "headers": "UNSPECIFIED",
+    "consoles": [
+      "/health endpoint on the API server (repo README, per Module 1 inventory)"
+    ],
+    "provenance": {
+      "source": "Module 1 free-data inventory, MODULE1-FREE-DATA-2026-12-13.md (first-hand repo/pricing reads, 2026-12-13)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "capabilities": [
+    {
+      "name": "Unauthenticated remote command execution API by design (route family including /api/command)",
+      "attack_techniques": [
+        "T1190"
+      ],
+      "mapping_note": "T1190 (Exploit Public-Facing Application) is defensible only for the exposed-API behaviour as documented in MODULE1-BOUNCE: an internet-reachable instance exposes command execution to unauthenticated callers. It is not a claim about any specific exploit.",
+      "provenance": {
+        "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+        "as_of": "2026-12-13"
+      }
+    },
+    {
+      "name": "Telemetry endpoint on the server port (fingerprintable behaviour; MODULE1-BOUNCE, confidence medium)",
+      "attack_techniques": [],
+      "mapping_note": "UNMAPPED — recorded as a fingerprint lead, not a technique.",
+      "provenance": {
+        "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+        "as_of": "2026-12-13"
+      }
+    }
+  ],
+  "fingerprints": [
+    {
+      "type": "port",
+      "value": "8888",
+      "source": "HexStrike repo README (per inventory)",
+      "retrieved": "2026-12-13"
+    }
+  ],
+  "aegis_coverage": {
+    "status": "MAPPED-DESIGN-ONLY",
+    "checks": [
+      {
+        "component": "C3",
+        "check": "exposed_ports",
+        "relation": "Port 8888 appearing on a defended asset is a high-signal set-delta."
+      },
+      {
+        "component": "C3",
+        "check": "auth_boundary",
+        "relation": "An unauthenticated command API is the limiting case of an auth-boundary failure; the check's baseline records whether an exposed service presents any boundary at all."
+      },
+      {
+        "component": "C2",
+        "check": "blast-radius classifier",
+        "relation": "Any remediation proposal touching a live HexStrike-shaped exposure classifies DISRUPTIVE by default (core-service / write rules) and requires a human approval receipt."
+      }
+    ],
+    "signatures": [],
+    "notes": "Design mapping only; nothing executed or tested.",
+    "provenance": {
+      "source": "AEGIS Phase 1 BUILD-PACK.md (2026-12-15)",
+      "as_of": "2026-12-15"
+    }
+  },
+  "ecosystem": {
+    "fork_census": {
+      "value": 3284,
+      "date": "2026-12-15",
+      "note": "Scout census; upstream-reported forks_count same run: 3053. REVENANT FORK-CENSUS (2026-12-14) counted 3,276."
+    },
+    "upstream_stars": {
+      "value": 14493,
+      "date": "2026-12-15"
+    },
+    "provenance": {
+      "source": "GitHub Scout run 2026-12-15 (~/workspace/research-innovation-engine/github-scout/runs/run-2026-12-15.md)",
+      "as_of": "2026-12-15"
+    }
+  }
+}

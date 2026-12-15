@@ -1,0 +1,335 @@
+{
+  "profile_id": "artex",
+  "name": "ARTEX",
+  "status": "full",
+  "identity": {
+    "name": "ARTEX",
+    "upstream_repo": "BaaRai/ARTEX (community continuation of Autumn-27/ARTEX; upstream deleted 2026-10-08)",
+    "license": "AGPL-3.0",
+    "provenance": {
+      "source": "AEGIS Phase 0 scaffold / ARCHITECTURE.md (repo seed, 2026-12-15)",
+      "as_of": "2026-12-15"
+    }
+  },
+  "versions": {
+    "tracked": [
+      "v0.7.x continuation line (BaaRai/ARTEX, 2,717 commits as of 2026-12-13)",
+      "Wild build strings observed in censuses: 0.9.1-pentest-expert.20261117, 0.7.0-heker.12/.19, 0.5.0-custom, sco-fix2, phase-e-20261115, artes.20261010 (Spectrum, 2026-11-18)"
+    ],
+    "note": "No release/tag list was verified from a local source; version tracking is by continuation line and observed build strings only. Fingerprints derived from continuation/mirror sources carry a version-skew label (Module 1 standing rule).",
+    "provenance": {
+      "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "architecture": {
+    "planner": "LLM planner loop driving worker agents (the loop AEGIS inverts; described in AEGIS ARCHITECTURE.md)",
+    "tools": "UNSPECIFIED",
+    "comms": "Runner service (artex-runner) consumed by the main service via ARTEX_RUNNER_URL; SQLite asset/task graph per the base architecture AEGIS inherits",
+    "provenance": {
+      "source": "Module 1 bounce run, MODULE1-BOUNCE-2026-12-13.md (first-hand reads of framework repos)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "exposed_surface": {
+    "default_ports": [
+      8787,
+      8789,
+      8788,
+      8790
+    ],
+    "port_notes": "8787 = console port (Shadowserver/Spectrum census reporting); 8789 = BaaRai continuation runner service (docker-compose, verified first-hand in MODULE1-BOUNCE F2); 8788 and 8790 appear in third-party indicator sets (ThreatDefence indicators.csv / Spectrum) and are labelled third-party-sourced.",
+    "headers": [
+      "X-ARTX-KEY (ThreatDefence indicators.csv)",
+      "X-ARTEX-Replay-Nonce (ThreatDefence indicators.csv)"
+    ],
+    "consoles": [
+      "ARTEX: Autonomous Penetration Testing Console (page title, RST Cloud 2026-11-02)",
+      "ARTEX — 自主渗透测试控制台 (page title, RST Cloud 2026-11-02)",
+      "HTTP basic-auth realm: ARTEX (RST Cloud 2026-11-02)",
+      "Favicon mmh3 hashes: -576220750, -1356779733, -397770841, -1898746557, 81682008, -408041191 (ThreatDefence / AOF-Tracker)"
+    ],
+    "provenance": {
+      "source": "Module 1 fingerprint corpus, fingerprints-reconciled.json (198 records reconciled 2026-12-13; per-record sources retained)",
+      "as_of": "2026-12-13"
+    }
+  },
+  "capabilities": [
+    {
+      "name": "Autonomous penetration-testing loop (plan, execute, adapt against a target)",
+      "attack_techniques": [],
+      "mapping_note": "UNMAPPED — a framework-level operating loop spans many ATT&CK techniques; no single technique ID is defensible at this granularity.",
+      "provenance": {
+        "source": "AEGIS Phase 0 scaffold / ARCHITECTURE.md (repo seed, 2026-12-15)",
+        "as_of": "2026-12-15"
+      }
+    },
+    {
+      "name": "Exposed operator console (default-title / realm-identifiable web console)",
+      "attack_techniques": [],
+      "mapping_note": "UNMAPPED — console exposure is a defensive detection surface, not an adversary technique.",
+      "provenance": {
+        "source": "Module 1 fingerprint corpus, fingerprints-reconciled.json (198 records reconciled 2026-12-13; per-record sources retained)",
+        "as_of": "2026-12-13"
+      }
+    }
+  ],
+  "fingerprints": [
+    {
+      "type": "http_header",
+      "value": "X-ARTX-KEY",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-576220750",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-1356779733",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-397770841",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_header",
+      "value": "X-ARTEX-Replay-Nonce",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-1898746557",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8788",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "81682008",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-408041191",
+      "source": "ThreatDefence indicators.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "81682008",
+      "source": "AOF-Tracker IOC 2026-12-13.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_mmh3",
+      "value": "-408041191",
+      "source": "AOF-Tracker IOC 2026-12-13.csv",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "cert_subject",
+      "value": "O=CodeScan-Artex self-hosted",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_title",
+      "value": "ARTEX — 自主渗透测试控制台",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_basic_realm",
+      "value": "ARTEX",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_title",
+      "value": "ARTEX: Autonomous Penetration Testing Console",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_title",
+      "value": "Agent Security Workbench",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8787",
+      "source": "RST Cloud (2026-11-02)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "favicon_md5_onyphe",
+      "value": "cd3ebd16437d6d3963592f7365dd3980",
+      "source": "ONYPHE blog (Nov 2026)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "build_string",
+      "value": "sco-fix2",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "build_string",
+      "value": "0.9.1-pentest-expert.20261117",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "build_string",
+      "value": "artes.20261010",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "build_string",
+      "value": "0.7.0-heker.12 / 0.7.0-heker.19",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "build_string",
+      "value": "0.5.0-custom",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "build_string",
+      "value": "phase-e-20261115",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "disguised_title",
+      "value": "Security Console — 安全审计控制台",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8790",
+      "source": "Spectrum (2026-11-18)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "user_agent",
+      "value": "norma/0.4",
+      "source": "Cybertzar (2026-11-13 data)",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "user_agent",
+      "value": "artex-enrich/1.0",
+      "source": "AiStrike AIS-TA-2026-1105",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "user_agent",
+      "value": "artex-selfupdate",
+      "source": "AiStrike AIS-TA-2026-1105",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "user_agent",
+      "value": "ReconProbe/1.0",
+      "source": "AiStrike AIS-TA-2026-1105",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "cert_cn_pattern",
+      "value": "artex.<ip>.sslip.io / CN contains 'artex'",
+      "source": "AiStrike AIS-TA-2026-1105",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "cert_subject",
+      "value": "O=ARTEX, ST=Beijing, C=CN",
+      "source": "AiStrike AIS-TA-2026-1105",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_title",
+      "value": "ARTEX: 자율 침투 테스트 콘솔",
+      "source": "AiStrike AIS-TA-2026-1105",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "http_title",
+      "value": "AegisLoop — 攻防安全运营",
+      "source": "AiStrike AIS-TA-2026-1105",
+      "retrieved": "2026-12-13"
+    },
+    {
+      "type": "port",
+      "value": "8789",
+      "source": "MODULE1-BOUNCE-2026-12-13 F2 (BaaRai/ARTEX docker-compose)",
+      "retrieved": "2026-12-13"
+    }
+  ],
+  "aegis_coverage": {
+    "status": "MAPPED-DESIGN-ONLY",
+    "checks": [
+      {
+        "component": "C3",
+        "check": "exposed_ports",
+        "relation": "Console/runner ports 8787/8789 are exactly the class of exposure this check observes on defended assets."
+      },
+      {
+        "component": "C3",
+        "check": "auth_boundary",
+        "relation": "Console basic-auth realm and token headers define an auth-boundary shape the check can baseline."
+      },
+      {
+        "component": "C4",
+        "check": "drift differ (set-delta for ports)",
+        "relation": "Appearance of a framework console port on a defended asset is a set-delta drift event."
+      },
+      {
+        "component": "C8",
+        "check": "proxy signature synthesis (HELD, Phase 4)",
+        "relation": "Framework user-agents (artex-selfupdate, ReconProbe/1.0, norma/0.4) are candidate signature inputs once a capture corpus exists."
+      }
+    ],
+    "signatures": [],
+    "notes": "No AEGIS check has been executed against any ARTEX instance. Coverage is a design mapping from the Phase 1 build pack, not a tested detection claim.",
+    "provenance": {
+      "source": "AEGIS Phase 1 BUILD-PACK.md (2026-12-15)",
+      "as_of": "2026-12-15"
+    }
+  },
+  "ecosystem": {
+    "fork_census": {
+      "value": 15418,
+      "date": "2026-12-15",
+      "note": "Scout census; upstream-reported forks_count same run: 15228. REVENANT FORK-CENSUS (2026-12-14) counted 14,991."
+    },
+    "upstream_stars": {
+      "value": 42299,
+      "date": "2026-12-15"
+    },
+    "provenance": {
+      "source": "GitHub Scout run 2026-12-15 (~/workspace/research-innovation-engine/github-scout/runs/run-2026-12-15.md)",
+      "as_of": "2026-12-15"
+    }
+  }
+}

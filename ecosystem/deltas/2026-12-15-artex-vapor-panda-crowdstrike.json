@@ -1,0 +1,55 @@
+{
+  "delta_id": "delta-2026-12-15-artex-02",
+  "profile_id": "artex",
+  "delta_type": "threat_intel",
+  "observed_at": "2026-12-15",
+  "window": {
+    "from": "2026-10-01",
+    "to": "2026-12-15"
+  },
+  "before": {
+    "observed_campaigns_recorded": 0,
+    "note": "The ARTEX profile carried no observed-campaign record; in-the-wild use was known only from the CISA (2026-12-01) and FBI IC3 (2026-12-05) naming of ARTEX among agentic offensive frameworks observed in live intrusions."
+  },
+  "after": {
+    "observed_campaigns_recorded": 1,
+    "campaign": "VAPOR PANDA (China-nexus, per CrowdStrike) global ARTEX campaign — approximately 290 organizations in almost 60 countries and territories; first reported October 2026; continued through November 2026 with added phishing/identity tradecraft",
+    "key_observations": "357,953+ LLM calls across 9,068 sessions on one host; ~5,900 self-written Python scripts (sqlmap/nuclei nearly absent); live vulnerability research during intrusions; cross-session memory via worker command histories; EDR avoidance (sensor-gap hunting, no tampering observed); identity-layer attacks (SAML debug-log harvesting, krbtgt golden ticket, device-code phishing)"
+  },
+  "evidence": [
+    {
+      "source": "CrowdStrike Intelligence blog, 'New Details on VAPOR PANDA's Global ARTEX Campaign'",
+      "detail": "Full campaign detail: scale, tempo, agent mechanics, staged malware (BLOODALCHEMY, Cobalt Strike, Pressgang, Graphode), November 2026 tradecraft updates, defensive takeaways",
+      "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+      "as_of": "2026-12-15"
+    },
+    {
+      "source": "CrowdStrike Intelligence original ARTEX report (October 2026), as cited by the follow-up",
+      "detail": "First report of VAPOR PANDA's ARTEX use; operator issuing instructions in Chinese; framework ran primarily on DeepSeek"
+    }
+  ],
+  "capability_assessment": "This delta establishes REPORTED in-the-wild use at scale by one named adversary, from a single (detailed, named) intelligence source. It does NOT verify framework capability first-hand: observed mechanics may reflect the operator's configuration, prompts and staged tooling rather than ARTEX defaults, and no item here is promoted to the profile's capabilities list. Its defensive value is the signal set: the campaign was ended by identity containment, patching and WAF/IAM action — not by tool or IP blocking — and its noise profile (auth-failure bursts, lockouts, new web shell clusters, fleet-wide discovery) is directly observable. Confidence: moderate (single named source; public-signals cap). Falsifier: if CrowdStrike corrects or retracts the campaign attribution or scale figures, or a second independent intelligence source materially contradicts the mechanics described, this record's assessment must be revised or downgraded.",
+  "candidate_defensive_actions": [
+    {
+      "component": "C1",
+      "action": "Add auth-burst / mass-lockout and new-web-shell-cluster event classes to the SIEM adapter's recognized ecosystem signals for ARTEX-class campaigns (candidate only; enters the gate path)."
+    },
+    {
+      "component": "C3",
+      "action": "The auth_boundary and cve_condition verify checks are the mapped AEGIS response to the campaign's two main doors: internet-facing application patch state and the identity layer. No new check is proposed by this delta."
+    },
+    {
+      "component": "C4",
+      "action": "New web shells are file/config drift against a human-set baseline — the drift differ is the mapped detection for the campaign's most visible artifact class."
+    },
+    {
+      "component": "C6",
+      "action": "Live vulnerability research by agents raises the value of rapid patch-state validation: the CVE nominator's nomination latency becomes a tracked metric candidate."
+    },
+    {
+      "component": "C8",
+      "action": "No action — signature synthesis remains HELD; the campaign's self-written tooling (few public tools, bespoke shells) is recorded as evidence AGAINST tool-name/hash-based signature value when C8 is re-gated."
+    }
+  ],
+  "confidence": "moderate"
+}

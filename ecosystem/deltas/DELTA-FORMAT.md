@@ -19,6 +19,7 @@ of change strictly separate, because they warrant different responses:
 | `capability_change` | A verified change in what the framework can do or how it presents (new listener, new endpoint, changed default, new tool). | First-hand repo reads (bounce-style), release notes read in full |
 | `fingerprint_change` | A new or retired detection fingerprint (port, header, title, hash, cert pattern). | Census publishers, fingerprint corpus reconciliation |
 | `coverage_change` | A change in AEGIS's own mapped/tested coverage of a framework. | Phase 1 build batches, lab tests |
+| `threat_intel` | Reported in-the-wild use of the framework by a named adversary, from a named intelligence source (added 2026-12-15). Records observed behavior with provenance; it is **not** first-hand capability verification, and promotion to `capability_change` still requires a first-hand source read. | Vendor/agency intelligence reporting (e.g. CrowdStrike, CISA) |
 
 An `ecosystem_activity` delta must never be written up as a
 `capability_change`. Fork growth is attention data, not capability

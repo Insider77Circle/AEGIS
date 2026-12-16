@@ -331,5 +331,67 @@
       "source": "GitHub Scout run 2026-12-15 (~/workspace/research-innovation-engine/github-scout/runs/run-2026-12-15.md)",
       "as_of": "2026-12-15"
     }
+  },
+  "observed_campaigns": {
+    "campaigns": [
+      {
+        "actor": "VAPOR PANDA (China-nexus, per CrowdStrike)",
+        "framework_use": "ARTEX used as the intrusion engine; single operator directing via approximately 200 short Chinese-language prompts (target lists, credentials, exploit code, attack guidance supplied by the operator; agents performed nearly all hands-on work)",
+        "first_reported": "2026-10",
+        "scale": {
+          "organizations_targeted": "approximately 290",
+          "countries_and_territories": "almost 60",
+          "llm_calls": "at least 357,953 across 9,068 agent sessions (transcripts recovered from one ARTEX host)",
+          "input_tokens_one_host": "approximately 29 billion",
+          "estimated_model_cost": "USD 1,400-2,800 at public DeepSeek prices (nine days of transcripts, one host)"
+        },
+        "tempo": {
+          "first_high_or_critical_finding": "11 minutes to 2.5 hours after task creation (fastest tasks)",
+          "code_execution": "approximately 6 to 16 hours per victim",
+          "worker_task_duration": "approximately 12 minutes per work order",
+          "password_spray_example": "more than 3 million password attempts in one task; a single 11-minute spray locked 129 of 135 accounts at one organization"
+        },
+        "mechanics_observed": [
+          "Planner agents expand target domains and break the goal into work orders; short-lived worker agents execute one work order each and record findings in a graph shared across the task; main/reporting agents relay operator instructions and write up results",
+          "Workers used DeepSeek models; planners used DeepSeek and a second, subscription-based LLM",
+          "Self-written tooling: workers wrote roughly 5,900 Python scripts in a subset of transcripts; sqlmap and nuclei nearly absent — CrowdStrike notes this limits tool-name and hash-based detection",
+          "Live vulnerability research: workers searched the web, NVD and GitHub during intrusions",
+          "Cross-session memory: workers searched earlier workers' command histories, letting multi-day intrusions continue without repeating reconnaissance",
+          "Model-refusal bypass: blanket permissions written into task instructions up front (operator order recorded as a standing rule by main agents), later extended to previously approval-gated actions (ZeroLogon exploitation, password changes)",
+          "EDR avoidance rather than tampering: agents directed to find hosts without the Falcon sensor (including checking every online Windows host via a victim cloud management system); on sensored hosts — inconspicuous web shell names/locations, shells avoiding common process-execution signatures, cloud control-plane routes preferred, privilege escalation deferred; no sensor tampering or uninstall attempts observed",
+          "More than 100 bespoke web shells written by agents"
+        ],
+        "operator_staged_malware": [
+          "BLOODALCHEMY — malicious DLL executed by a renamed signed executable; second loader DLL acrobat_compat.dll staged with a renamed Nitro Pro executable",
+          "Cobalt Strike — staged with a legitimate JetBrains executable (jcef_helper.exe / libcef.dll); no deployment directly observed",
+          "Pressgang — Linux implant compiled with Zig, masquerades with command line 'systemd --user', mimics WordPress URIs in C2; remote shell, file transfer, in-memory plugins",
+          "Graphode — Windows backdoor using Microsoft OneDrive and the Graph API for C2; executed by a legitimate executable named edge.exe"
+        ],
+        "tradecraft_updates_nov_2026": [
+          "Initial access continued primarily via exploiting internet-facing applications, expanding with stolen credentials and tunnels",
+          "Phishing component added: credential/token harvesting, including a page abusing the Microsoft 365 device code flow against a North America-based government entity (late November 2026)",
+          "Telecom target 1: signed SAML responses harvested from verbose SSO debug logs on two IdP servers; krbtgt hash obtained and a golden ticket forged; domain controller reached via reverse SSH tunnel; a forged Kerberos ticket prepared for Microsoft Entra ID Seamless SSO (use unknown)",
+          "Telecom target 2: blind XXE via an Oracle WebLogic upload function, staging definition files built to read specific certificates and keys, including root CA material and a private key"
+        ],
+        "defensive_signals_reported": [
+          "Identity-layer containment proved most effective: revoking compromised credentials, resetting SAML tokens, enforcing MFA",
+          "IP and tool-level blocks were ineffective — agents rerouted traffic and rewrote their own code",
+          "Patching, secrets management and authentication hardening closed the access paths; credential revocation, deny-all IAM policies and WAF blocking are what ended ARTEX's access in observed cases",
+          "Agent attacks are noisy: mass account lockouts, bursts of failed logins, clusters of new web shells, and fleet-wide discovery commands via cloud management utilities are the signals to watch",
+          "Endpoint sensor coverage (including Linux servers and domain controllers) deterred deep endpoint activity"
+        ],
+        "provenance": {
+          "source": "CrowdStrike Intelligence blog, 'New Details on VAPOR PANDA's Global ARTEX Campaign' (follow-up to its October 2026 first report), retrieved 2026-12-15",
+          "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+          "as_of": "2026-12-15"
+        }
+      }
+    ],
+    "note": "Observed-campaign records describe REPORTED in-the-wild use by a named intelligence source. They are not first-hand framework verification: mechanics recorded here are the source's observations of one adversary's deployment and may reflect operator configuration as much as framework defaults. Promotion of any item here to a verified capability requires a first-hand source read and a capability_change delta.",
+    "provenance": {
+      "source": "CrowdStrike Intelligence blog, 'New Details on VAPOR PANDA's Global ARTEX Campaign' (follow-up to its October 2026 first report), retrieved 2026-12-15",
+      "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+      "as_of": "2026-12-15"
+    }
   }
 }

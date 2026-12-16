@@ -27,6 +27,12 @@ Module 1 fingerprint corpus. The registry's discipline:
   deleted Autumn-27 upstream (2,717 commits, v0.7.x line), not a mirror.
   ARTEX fingerprints and surface data may describe the continuation or
   the Nov 2026 census population rather than any single deployment.
+- **Observed in the wild (ARTEX).** The ARTEX profile now carries an
+  `observed_campaigns` record: VAPOR PANDA's global ARTEX campaign as
+  reported by CrowdStrike Intelligence (first reported Oct 2026; follow-up
+  retrieved 2026-12-15) — ~290 organizations, almost 60 countries, with
+  the defensive-signal set recorded alongside it. Reported use, not
+  first-hand verification; see `deltas/2026-12-15-artex-vapor-panda-crowdstrike.json`.
 
 ## Coverage matrix
 
